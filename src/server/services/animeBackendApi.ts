@@ -120,7 +120,7 @@ export async function fetchTrendingAnime(limit = 20): Promise<AnimeItem[]> {
   if (cached) return cached;
 
   try {
-    const res = await fetch(`/api/anime/trending?limit=${limit}`);
+    const res = await fetch(`${API_BASE}/api/anime/trending?limit=${limit}`);
     if (res.ok) {
       const json = await res.json();
       const list = json.data || [];
@@ -142,7 +142,7 @@ export async function fetchTopAnime(limit = 20, page = 1): Promise<AnimeItem[]> 
   if (cached) return cached;
 
   try {
-    const res = await fetch(`/api/anime/top?limit=${limit}&page=${page}`);
+    const res = await fetch(`${API_BASE}/api/anime/top?limit=${limit}&page=${page}`)
     if (res.ok) {
       const json = await res.json();
       const list = json.data || [];
@@ -164,7 +164,7 @@ export async function fetchSeasonalAnime(limit = 20): Promise<AnimeItem[]> {
   if (cached) return cached;
 
   try {
-    const res = await fetch(`/api/anime/seasonal?limit=${limit}`);
+    const res = await fetch(`${API_BASE}/api/anime/seasonal?limit=${limit}`)
     if (res.ok) {
       const json = await res.json();
       const list = json.data || [];
@@ -186,7 +186,7 @@ export async function fetchAnimeDetails(id: string): Promise<{ data: AnimeItem; 
   if (cached) return cached;
 
   try {
-    const res = await fetch(`/api/anime/${id}`);
+    const res = await fetch(`${API_BASE}/api/anime/${id}`)
     if (res.ok) {
       const json = await res.json();
       setCachedData(cacheKey, json);
@@ -212,7 +212,7 @@ export async function fetchAnimeCharacters(id: string): Promise<Character[]> {
   if (cached) return cached;
 
   try {
-    const res = await fetch(`/api/anime/${id}/characters`);
+    const res = await fetch(`${API_BASE}/api/anime/${id}/characters`)
     if (res.ok) {
       const json = await res.json();
       const list = json.data || [];
@@ -234,7 +234,7 @@ export async function fetchAnimeReviews(id: string): Promise<Review[]> {
   if (cached) return cached;
 
   try {
-    const res = await fetch(`/api/anime/${id}/reviews`);
+    const res = await fetch(`${API_BASE}/api/anime/${id}/reviews`)
     if (res.ok) {
       const json = await res.json();
       const list = json.data || [];
@@ -256,7 +256,7 @@ export async function fetchAnimeGenres(): Promise<{ id: number; name: string; co
   if (cached) return cached;
 
   try {
-    const res = await fetch('/api/anime/genres');
+    const res = await fetch(`${API_BASE}/api/anime/genres`)
     if (res.ok) {
       const json = await res.json();
       const list = json.data || [];
@@ -278,7 +278,7 @@ export async function fetchAnimeStudios(): Promise<{ id: number; name: string }[
   if (cached) return cached;
 
   try {
-    const res = await fetch('/api/anime/studios');
+    const res = await fetch(`${API_BASE}/api/anime/studios`)
     if (res.ok) {
       const json = await res.json();
       const list = json.data || [];
