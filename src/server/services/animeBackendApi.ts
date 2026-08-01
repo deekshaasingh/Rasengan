@@ -1,6 +1,9 @@
 import { AnimeItem, Character, Review } from '../../types';
 import { jikanProvider } from './jikanProvider';
 
+const API_BASE =
+  import.meta.env.VITE_API_BASE || "https://rasengan.onrender.com";
+
 export interface AnimeQueryParams {
   search?: string;
   genre?: string;
@@ -57,7 +60,7 @@ export async function fetchBackendAnimeList(params: AnimeQueryParams = {}): Prom
     if (params.page) query.set('page', String(params.page));
     if (params.sort) query.set('sort', params.sort);
 
-    const res = await fetch(`/api/anime?${query.toString()}`);
+    const res = await fetch(`${API_BASE}/api/anime?${query.toString()}`);
     if (res.ok) {
       const json = await res.json();
       setCachedData(cacheKey, json);

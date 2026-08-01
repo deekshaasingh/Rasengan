@@ -1,5 +1,8 @@
 import { AnimeItem, MoodType, QuizResult } from '../../types';
 
+const API_BASE =
+  import.meta.env.VITE_API_BASE || "https://rasengan.onrender.com";
+
 export interface AiRecommendationRequest {
   prompt?: string;
   mood?: MoodType | 'Any';
@@ -20,7 +23,7 @@ export interface AiRecommendationResponse {
 }
 
 export async function fetchAiRecommendations(req: AiRecommendationRequest): Promise<AiRecommendationResponse> {
-  const res = await fetch('/api/ai/recommend', {
+  const res = await fetch(`${API_BASE}/api/ai/recommend`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(req),
@@ -34,7 +37,7 @@ export async function fetchAiRecommendations(req: AiRecommendationRequest): Prom
 }
 
 export async function analyzePersonalityQuiz(answers: Record<string, any>): Promise<QuizResult> {
-  const res = await fetch('/api/ai/quiz-analyze', {
+  const res = await fetch(`${API_BASE}/api/ai/quiz-analyze`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ answers }),
