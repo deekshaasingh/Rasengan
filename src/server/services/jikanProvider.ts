@@ -394,15 +394,19 @@ export class JikanAnimeProvider {
    * Get Top Rated Anime
    */
   async getTopAnime(limit = 20, page = 1): Promise<AnimeItem[]> {
-    try {
-      const url = `${JIKAN_BASE_URL}/top/anime?limit=${limit}&page=${page}&sfw=true`;
-      const res = await fetchWithRateLimit(url);
-      return (res.data || []).map(mapJikanToAnimeItem);
-    } catch (err) {
-      console.warn('Jikan top anime fetch error:', err);
-      return [];
-    }
+  try {
+    const url = `${JIKAN_BASE_URL}/top/anime?limit=${limit}&page=${page}&sfw=true`;
+
+    const res = await fetchWithRateLimit(url);
+
+    console.log("TOP ANIME RESPONSE:", JSON.stringify(res, null, 2));
+
+    return (res.data || []).map(mapJikanToAnimeItem);
+  } catch (err) {
+    console.warn("Jikan top anime fetch error:", err);
+    return [];
   }
+}
 
   /**
    * Get Popular / Trending Anime
