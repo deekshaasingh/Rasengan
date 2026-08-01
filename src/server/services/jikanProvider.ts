@@ -1,4 +1,4 @@
-import { AnimeItem, Character, Review } from '../types';
+import { AnimeItem, Character, Review } from '../../types';
 
 const JIKAN_BASE_URL = 'https://api.jikan.moe/v4';
 
@@ -87,40 +87,62 @@ function setCache(key: string, data: any) {
 }
 
 // Throttled fetch helper to respect Jikan's rate limit (approx 3 req/sec)
+// Throttled fetch helper to respect Jikan's rate limit (approx 3 req/sec)
 let lastRequestTime = 0;
-async function fetchWithRateLimit(url: string, options?: RequestInit): Promise<any> {
+
+async function fetchWithRateLimit(
+  url: string,
+  options?: RequestInit
+): Promise<any> {
   const cached = getCached(url);
   if (cached) return cached;
 
   const now = Date.now();
   const timeSinceLast = now - lastRequestTime;
+
   if (timeSinceLast < 350) {
     await new Promise((resolve) => setTimeout(resolve, 350 - timeSinceLast));
   }
+
   lastRequestTime = Date.now();
 
   try {
-    const response = await fetch(url, options);
+    let response = await fetch(url, options);
+
+    // Retry if rate limited
     if (response.status === 429) {
-      console.warn(`Jikan API rate limited (429) for URL: ${url}, waiting 1 second...`);
+      console.warn(`429 rate limited for ${url}. Retrying in 1 second...`);
       await new Promise((resolve) => setTimeout(resolve, 1000));
-      return fetchWithRateLimit(url, options);
+      response = await fetch(url, options);
+    }
+
+    // Retry temporary Jikan outages
+    if ([502, 503, 504].includes(response.status)) {
+      console.warn(`${response.status} from Jikan. Retrying in 3 seconds...`);
+
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+
+      response = await fetch(url, options);
     }
 
     if (!response.ok) {
-      let bodyText = '';
+      let bodyText = "";
+
       try {
         bodyText = await response.text();
-      } catch {
-        // ignore body-read failures
-      }
+      } catch {}
+
       throw new Error(
-        `Jikan API error ${response.status}: ${response.statusText}${bodyText ? ` — ${bodyText.slice(0, 300)}` : ''}`
+        `Jikan API error ${response.status}: ${response.statusText}${
+          bodyText ? ` — ${bodyText.slice(0, 300)}` : ""
+        }`
       );
     }
 
     const json = await response.json();
+
     setCache(url, json);
+
     return json;
   } catch (error) {
     console.error(`Fetch error for ${url}:`, error);

@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { HelpCircle, Sparkles, Check, RefreshCw, ArrowRight, Bot } from 'lucide-react';
 import { AnimeItem, MoodConfig, QuizQuestion, QuizResult } from '../types';
-import { analyzePersonalityQuiz } from '../services/ai';
-import { saveQuizResult } from '../services/storage';
+import { analyzePersonalityQuiz } from '../server/services/ai';
+import { saveQuizResult } from '../server/services/storage';
 
 interface PersonalityQuizSectionProps {
   activeMood: MoodConfig;

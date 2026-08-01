@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { MOODS } from './data/moods';
 import { AnimeItem, MoodConfig, UserSavedState, WatchlistStatus } from './types';
-import { getSavedUserState, toggleWatchlistAnime, addRecentlyViewed } from './services/storage';
-import { fetchTopAnime, fetchTrendingAnime, fetchSeasonalAnime } from './services/animeBackendApi';
+import { getSavedUserState, toggleWatchlistAnime, addRecentlyViewed } from './server/services/storage';
+import { fetchTopAnime, fetchTrendingAnime, fetchSeasonalAnime } from './server/services/animeBackendApi';
 
 import { ParticleBackground } from './components/ParticleBackground';
 import { CustomCursor } from './components/CustomCursor';

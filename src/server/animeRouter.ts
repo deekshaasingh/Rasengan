@@ -1,5 +1,5 @@
 import { Router, Request, Response } from 'express';
-import { jikanProvider } from '../services/jikanProvider';
+import { jikanProvider } from './services/jikanProvider';
 
 export const animeRouter = Router();
 

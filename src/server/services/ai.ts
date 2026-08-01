@@ -1,4 +1,4 @@
-import { AnimeItem, MoodType, QuizResult } from '../types';
+import { AnimeItem, MoodType, QuizResult } from '../../types';
 
 export interface AiRecommendationRequest {
   prompt?: string;

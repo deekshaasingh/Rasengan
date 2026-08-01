@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { X, Play, Bookmark, Star, Check, ExternalLink, MessageSquare, Tv, Users, Film } from 'lucide-react';
 import { AnimeItem, Character, MoodConfig, Review, WatchlistStatus } from '../types';
-import { fetchAnimeDetails, fetchAnimeCharacters, fetchAnimeReviews } from '../services/animeBackendApi';
+import { fetchAnimeDetails, fetchAnimeCharacters, fetchAnimeReviews } from '../server/services/animeBackendApi';
 
 interface AnimeDetailsModalProps {
   anime: AnimeItem | null;

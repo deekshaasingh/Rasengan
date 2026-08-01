@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, Sliders, Filter, RefreshCw, Layers, Check, Bot } from 'lucide-react';
 import { AnimeItem, MoodConfig } from '../types';
-import { fetchAiRecommendations } from '../services/ai';
+import { fetchAiRecommendations } from '../server/services/ai';
 
 interface AiRecommendationSectionProps {
   activeMood: MoodConfig;

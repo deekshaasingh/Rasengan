@@ -1,4 +1,4 @@
-import { MoodType, QuizResult, UserSavedState, WatchlistStatus } from '../types';
+import { MoodType, QuizResult, UserSavedState, WatchlistStatus } from '../../types';
 
 // v2: bumped from v1 because older builds seeded localStorage with 3 fake
 // demo watchlist entries by default. Bumping the key makes every browser

@@ -1,4 +1,4 @@
-import { AnimeItem, Character, Review } from '../types';
+import { AnimeItem, Character, Review } from '../../types';
 import { jikanProvider } from './jikanProvider';
 
 export interface AnimeQueryParams {
