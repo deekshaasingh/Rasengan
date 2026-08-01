@@ -1,0 +1,6 @@
+{
+  "name": "Rasengan",
+  "description": "An AI-powered anime recommendation platform for discovering anime through mood, emotions, personality, AI chat, and intelligent filtering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
